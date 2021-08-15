@@ -176,3 +176,39 @@ relate [issue](https://github.com/qutebrowser/qutebrowser/issues/6235)
 
 same [bug](https://bugs.gentoo.org/773919)
 
+## Replace WebEngineWidget with CEF
+
+https://bitbucket.org/chromiumembedded/cef-project/src
+
+download builds: https://cef-builds.spotifycdn.com/index.html#windows64
+
+SSL library support:
+https://wiki.openssl.org/index.php/Binaries
+
+https://slproweb.com/products/Win32OpenSSL.html
+
+Copy 
+
+* "C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll"
+* "C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll"
+
+into the same dir of exe.
+
+Check with these code:
+
+```cpp
+qDebug() << "SSL Suports: " << QSslSocket::supportsSsl();
+qDebug() << "SSL Build: " << QSslSocket::sslLibraryBuildVersionString();
+qDebug() << "SSL Library: " << QSslSocket::sslLibraryVersionString();
+```
+
+Should output:
+
+```
+Debug: (main.cpp:99) SSL Suports:  true
+Debug: (main.cpp:100) SSL Build:  "OpenSSL 1.1.1k  25 Mar 2021"
+Debug: (main.cpp:101) SSL Library:  "OpenSSL 1.1.1k  25 Mar 2021"
+```
+
+
+
