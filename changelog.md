@@ -1,15 +1,8 @@
 # Change Log
-## v3.2.1
-### Features
-* Offical support macOS
-
+## v3.3
 ### Technical Changes
-* Use Qt 5.15.2
+* Update Qt 6.2.0
 * Build with CMake
-* Improve build scripts
-
-### Fixed Bugs
-* fix parse crash
 
 ## v3.2
 * Merge qrc and translation files
